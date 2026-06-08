@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Gracefully handle environments with a getter-only window.fetch property (such as custom iframes/sandboxes)
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var fetchInstance = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return fetchInstance;
+            },
+            set: function(val) {
+              fetchInstance = val;
+            },
+            configurable: true,
+            enumerable: true
+          });
+          if (typeof globalThis !== 'undefined') {
+            Object.defineProperty(globalThis, 'fetch', {
+              get: function() {
+                return fetchInstance;
+              },
+              set: function(val) {
+                fetchInstance = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          console.warn('Could not define custom fetch setter:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

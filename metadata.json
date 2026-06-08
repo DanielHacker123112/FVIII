@@ -1,0 +1,6 @@
+{
+  "name": "Factor VIII Electronic Logbook",
+  "description": "Application for precise tracking of Factor VIII doses with real-time pharmacokinetics, doctor report exports, and vial stock tracking with Lot numbers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

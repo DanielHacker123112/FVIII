@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "dose": {
+      "title": "Dose",
+      "description": "Factor VIII infusion administration entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "amount": { "type": "integer" },
+        "type": { "type": "string", "enum": ["prophylaxis", "on_demand", "bleeding"] },
+        "lotNumber": { "type": "string" },
+        "lotDetails": { "type": "string", "description": "JSON serialized lot details if multiple lots used" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "dateTime", "amount", "type"]
+    },
+    "inventory": {
+      "title": "InventoryLog",
+      "description": "Log of FVIII vials picked up or used to track live stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["pickup", "usage", "adjustment"] },
+        "lotNumber": { "type": "string" },
+        "vialCount": { "type": "integer" },
+        "vialSize": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "dateTime", "type", "lotNumber", "vialCount", "vialSize", "totalAmount"]
+    },
+    "userSettings": {
+      "title": "UserSettings",
+      "description": "PK calculation parameters for the FVIII kinetic decay profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "weight": { "type": "number" },
+        "halfLife": { "type": "number", "description": "Factor VIII decay half-life in hours" },
+        "baseline": { "type": "number", "description": "FVIII baseline level in %" },
+        "recoveryFactor": { "type": "number", "description": "Expected rise in FVIII level in % per IU/kg infused" },
+        "doctorEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "weight", "halfLife", "baseline", "recoveryFactor"]
+    }
+  },
+  "firestore": {
+    "/doses/{doseId}": {
+      "schema": "dose",
+      "description": "Infusion admin entries collection"
+    },
+    "/inventories/{inventoryId}": {
+      "schema": "inventory",
+      "description": "Collection tracking stock transactions of vials"
+    },
+    "/settings/{userId}": {
+      "schema": "userSettings",
+      "description": "Substance parameters and weight for PK curve estimation"
+    }
+  }
+}
